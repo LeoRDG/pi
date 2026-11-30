@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <title>GaiVê — catálogo digital Erechim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/beige.min.css">
+    <style>
+        /* base: mesmo estilo das apresentações de redes (../../redes) */
+        * { padding: 0; margin: 0; text-align: center; }
+        li { list-style-type: none; }
+        g { color: green; }
+        y { color: rgb(228, 171, 12); }
+        r { color: #c0392b; }
+        grey { color: rgb(150, 150, 150); }
+        table { font-size: 20px; }
+
+        /* GaiVê: vermelho e amarelo (RNF03) */
+        .reveal h2 { margin-bottom: 30px; font-size: 1.5em; }
+        .reveal .tag { font-size: 0.5em; color: #8a7b62; letter-spacing: 1px; margin-bottom: 10px; }
+        .reveal .lead { font-size: 1.05em; margin: 20px 0; }
+        .reveal .small { font-size: 0.6em; color: #6b5d45; }
+        .reveal ul.points li { margin: 16px 0; font-size: 0.9em; }
+
+        .logo { font-size: 3.2em; font-weight: bold; line-height: 1; margin-bottom: 10px; }
+        .logo .gai { color: #c0392b; }
+        .logo .ve { color: rgb(228, 171, 12); }
+
+        .duo { display: flex; gap: 40px; justify-content: center; align-items: flex-start; }
+        .duo > div { flex: 1; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.55); border-radius: 14px;
+            padding: 18px 14px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+        .card h4 { font-size: 0.75em; margin-bottom: 12px; }
+        .card.in { border-top: 6px solid #2e8b57; }
+        .card.out { border-top: 6px solid #c0392b; }
+        .card li { font-size: 0.55em; margin: 10px 0; text-align: left; }
+
+        .big { font-size: 2.4em; font-weight: bold; line-height: 1.1; }
+
+        .chips { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 14px 0 20px; }
+        .chips span {
+            background: rgba(255, 255, 255, 0.6); border-radius: 30px; padding: 6px 18px; font-size: 0.55em;
+        }
+        .chips span b { color: #c0392b; }
+
+        .flow { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 0.62em; margin: 22px 0; }
+        .flow .step { background: rgba(255, 255, 255, 0.6); border-radius: 10px; padding: 12px 16px; }
+        .flow .step small { display: block; font-size: 0.75em; color: #6b5d45; margin-top: 4px; }
+        .flow .arrow { font-size: 1.4em; color: #8a7b62; }
+
+        table.t1 { margin: 0 auto; border-collapse: collapse; }
+        table.t1 td, table.t1 th { padding: 7px 12px; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+        table.t1 th { background: rgba(255, 255, 255, 0.5); }
+        table.t1 td:first-child { text-align: left; }
+        table.t1 .sim { color: #2e8b57; font-weight: bold; }
+        table.t1 .nao { color: #c0392b; }
+        table.t1 .par { color: #b07d0a; }
+        table.t1 .gv { background: rgba(228, 171, 12, 0.18); }
+
+        .reveal img.fig { box-sizing: border-box; max-width: 100%; max-height: 530px; background: #fff; border-radius: 8px; padding: 6px; }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- 1. TÍTULO -->
+            <section>
+                <p class="logo"><span class="gai">Gai</span><span class="ve">Vê</span></p>
+                <h3>catálogo digital de Erechim</h3>
+                <p class="lead">Avaliações de <b>cada prato</b>, feitas por quem comeu</p>
+                <p class="small">
+                    João · Leonardo · Vitor<br>
+                    Prof. orientador: Zílio<br>
+                    Projeto Integrador I · ADS 4º semestre · IFRS Campus Erechim · 2/2026
+                </p>
+                <aside class="notes">
+                    Somos o João, o Leonardo e o Vitor, e vamos apresentar o GaiVê, o nosso Projeto Integrador I.
+                </aside>
+            </section>
+
+            <!-- 2. PERGUNTA CENTRAL -->
+            <section>
+                <h2>Onde está o melhor <y>xis</y> de Erechim?</h2>
+                <p class="big">🍔❓</p>
+                <p class="lead">Hoje não tem onde consultar isso.</p>
+                <p class="lead">O <b>GaiVê</b> é um catálogo dos pratos da cidade<br>em que <b>os próprios clientes avaliam cada prato</b>.</p>
+                <aside class="notes">
+                    Começamos pela pergunta central. Quem quer saber qual é o melhor xis ou a melhor pizza de Erechim
+                    hoje não tem um lugar público para consultar isso prato a prato. A nossa resposta é o GaiVê: um
+                    catálogo digital dos produtos dos estabelecimentos de Erechim, em que os consumidores dão notas de
+                    sabor, apresentação e preço para cada prato, e qualquer pessoa pode pesquisar e comparar.
+                </aside>
+            </section>
+
+            <!-- 3. CONTEXTO E PROBLEMA -->
+            <section>
+                <h2>Como se escolhe onde comer hoje</h2>
+                <div class="chips">
+                    <span>🗣️ indicação de conhecidos</span>
+                    <span>🛵 notas do app de delivery</span>
+                    <span>🗺️ avaliações em mapas e turismo</span>
+                </div>
+                <ul class="points">
+                    <li>As avaliações dos pratos ficam em áreas <b>"privadas"</b> de cada estabelecimento</li>
+                    <li>Os consumidores <b>não chegam a um consenso</b> sobre pizza, xis e afins</li>
+                </ul>
+                <p class="lead" style="margin-top: 30px;">
+                    <r><b>Problema:</b></r> não existe um meio público e centralizado para consultar
+                    e comparar a avaliação dos consumidores sobre <b>cada prato</b>.
+                </p>
+                <aside class="notes">
+                    Erechim tem muita lanchonete, pizzaria, restaurante e trailer de xis. Para escolher, a pessoa
+                    pergunta para conhecidos, olha a nota do app de delivery ou o Google Maps. Só que a opinião sobre
+                    os pratos fica presa dentro de cada estabelecimento, e os clientes não têm onde chegar a um
+                    consenso. O problema, em uma frase: não existe um lugar público e centralizado para comparar a
+                    avaliação de cada prato.
+                </aside>
+            </section>
+
+            <!-- 4. SOLUÇÕES EXISTENTES -->
+            <section>
+                <h2>Soluções existentes</h2>
+                <table class="t1">
+                    <tr><th>Critério</th><th>iFood</th><th>Google Maps</th><th>Tripadvisor</th><th>Redes sociais</th><th class="gv">GaiVê</th></tr>
+                    <tr><td>Avalia cada prato separadamente</td><td class="nao">Não</td><td class="nao">Não</td><td class="nao">Não</td><td class="par">Parcial</td><td class="sim gv">Sim</td></tr>
+                    <tr><td>Notas por critério (sabor, apresentação, preço)</td><td class="nao">Não</td><td class="par">Parcial</td><td class="par">Parcial</td><td class="nao">Não</td><td class="sim gv">Sim</td></tr>
+                    <tr><td>Pesquisa de pratos por categoria e nota</td><td class="par">Parcial</td><td class="nao">Não</td><td class="nao">Não</td><td class="nao">Não</td><td class="sim gv">Sim</td></tr>
+                    <tr><td>Inclui estabelecimentos sem delivery</td><td class="nao">Não</td><td class="sim">Sim</td><td class="sim">Sim</td><td class="sim">Sim</td><td class="sim gv">Sim</td></tr>
+                    <tr><td>Foco nos estabelecimentos de Erechim</td><td class="nao">Não</td><td class="nao">Não</td><td class="nao">Não</td><td class="sim">Sim</td><td class="sim gv">Sim</td></tr>
+                </table>
+                <aside class="notes">
+                    Analisamos quatro soluções. O iFood avalia o pedido e a loja, e só tem quem faz entrega. O Google
+                    Maps e o Tripadvisor avaliam o local; no máximo separam comida, serviço e ambiente, mas não o
+                    prato. Nas redes sociais, os grupos de Erechim falam de pratos, mas fica tudo espalhado em
+                    comentários, sem nota e sem busca. Nenhuma delas cobre todas as linhas da tabela.
+                </aside>
+            </section>
+
+            <!-- 5. LACUNA, PROPOSTA E OBJETIVOS -->
+            <section>
+                <h2>A lacuna e a proposta</h2>
+                <p class="lead">As plataformas avaliam o <b>estabelecimento</b>;<br>as redes sociais falam do prato, mas <b>sem organização</b>.</p>
+                <p class="tag">OBJETIVO</p>
+                <p>Aproximar o cliente das comidas que melhor se enquadram<br>nos seus gostos e situações em Erechim</p>
+                <div class="chips" style="margin-top: 25px;">
+                    <span>🔎 pesquisa mais assertiva</span>
+                    <span>🤝 consenso sobre os produtos</span>
+                    <span>💬 opiniões centralizadas</span>
+                    <span>⚖️ comparar refeições</span>
+                </div>
+                <aside class="notes">
+                    Essa é a lacuna: ninguém permite avaliar e comparar pratos individualmente, com nota por critério,
+                    e ninguém é focado em Erechim, incluindo quem não faz delivery. O nosso objetivo é aproximar o
+                    cliente das comidas que combinam com o gosto dele: pesquisa mais assertiva, consenso sobre os
+                    produtos, opiniões num lugar só e comparação entre opções.
+                </aside>
+            </section>
+
+            <!-- 6. ESCOPO -->
+            <section>
+                <h2>Escopo</h2>
+                <div class="duo">
+                    <div class="card in">
+                        <h4><g>✔ Está no escopo</g></h4>
+                        <ul>
+                            <li>Classificação das comidas pela opinião dos clientes</li>
+                            <li>Descrição das refeições, composição e estabelecimento de origem</li>
+                            <li>Filtros: faixa de nota, texto, estabelecimento, tipo de comida e preço</li>
+                        </ul>
+                    </div>
+                    <div class="card out">
+                        <h4><r>✘ Não está no escopo</r></h4>
+                        <ul>
+                            <li>Eleger "o melhor" de forma objetiva e rígida</li>
+                            <li>Processo de preparo, valor dos ingredientes, distribuidores</li>
+                            <li>Nota geral ponderada pelas qualidades do cadastro</li>
+                        </ul>
+                    </div>
+                </div>
+                <aside class="notes">
+                    O GaiVê classifica pela opinião dos clientes, descreve os pratos e tem filtros de busca. Ele não
+                    tenta dizer qual é "o melhor" de forma absoluta, não entra em receita nem custo de ingrediente, e a
+                    nota geral é a média simples das avaliações.
+                </aside>
+            </section>
+
+            <!-- 7. O QUE O GAIVÊ FAZ -->
+            <section>
+                <h2>O que o GaiVê faz</h2>
+                <div class="duo">
+                    <div class="card">
+                        <h4>🧑 Cliente</h4>
+                        <ul>
+                            <li>Pesquisa pratos e lugares <b>sem precisar de conta</b></li>
+                            <li>Avalia o prato: <b>sabor, apresentação e preço</b></li>
+                            <li>Denuncia avaliações falsas</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>🏪 Estabelecimento</h4>
+                        <ul>
+                            <li>Mantém o <b>próprio cardápio</b></li>
+                            <li>Só depois de <b>verificado</b> pela equipe</li>
+                            <li>Vê o que os clientes acharam</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>🛡️ Equipe GaiVê</h4>
+                        <ul>
+                            <li>Confere CNPJ e endereço dos novos lugares</li>
+                            <li>Analisa as avaliações denunciadas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="chips" style="margin-top: 30px;">
+                    <span>até <b>10</b> avaliações por dia</span>
+                    <span>dá para apagar a avaliação em até <b>5 min</b></span>
+                </div>
+                <aside class="notes">
+                    São três tipos de usuário. O cliente pesquisa sem precisar de conta; para avaliar, faz login e dá
+                    notas de sabor, apresentação e preço. O estabelecimento cuida do próprio cardápio, mas só depois de
+                    a nossa equipe conferir que ele existe de verdade. E a equipe também analisa as avaliações que
+                    forem denunciadas. Para evitar avaliações de robôs, cada cliente pode fazer até 10 por dia, e se
+                    ele se arrepender pode apagar a avaliação nos primeiros 5 minutos.
+                </aside>
+            </section>
+
+            <!-- 8. CASOS DE USO -->
+            <section>
+                <h2>Casos de uso</h2>
+                <img class="fig" src="img/diagrama-casos-de-uso.png">
+                <aside class="notes">
+                    Aqui estão as ações de cada tipo de usuário. À esquerda, o cliente: pesquisar, ver avaliações,
+                    avaliar e denunciar. À direita, o estabelecimento e a equipe. No meio está o login, que é exigido
+                    só para as ações que mudam alguma coisa.
+                </aside>
+            </section>
+
+            <!-- 9. CLASSES -->
+            <section>
+                <h2>Diagrama de classes</h2>
+                <img class="fig" src="img/diagrama-classes.png">
+                <aside class="notes">
+                    Essas são as partes do sistema. Todo usuário tem nome, e-mail e senha, e pode ser cliente,
+                    estabelecimento ou funcionário. Cada estabelecimento tem um cardápio, o cardápio tem os produtos, e
+                    os produtos recebem as avaliações. As tags são as categorias, como pizza e xis.
+                </aside>
+            </section>
+
+            <!-- 10. MER -->
+            <section>
+                <h2>Modelo conceitual</h2>
+                <img class="fig" src="img/modelo-conceitual.png">
+                <aside class="notes">
+                    Esse é o mesmo desenho visto pelo lado dos dados: o que o sistema precisa guardar e como as coisas
+                    se ligam. Por exemplo, um produto pertence a um único cardápio, e uma avaliação é sempre de um
+                    produto ou de um estabelecimento.
+                </aside>
+            </section>
+
+            <!-- 11. LÓGICO -->
+            <section>
+                <h2>Modelo lógico</h2>
+                <img class="fig" src="img/modelo-logico.png">
+                <aside class="notes">
+                    E aqui virou as tabelas do banco de dados. Cada parte que vimos no diagrama de classes tem a sua
+                    tabela, e a nota geral de cada prato não é guardada: é calculada na hora, a partir das avaliações.
+                </aside>
+            </section>
+
+            <!-- 12. COERÊNCIA -->
+            <section>
+                <h2>Do problema ao banco de dados</h2>
+                <div class="flow">
+                    <div class="step">❗ Problema<small>sem nota pública por prato</small></div>
+                    <div class="arrow">➜</div>
+                    <div class="step">📋 Requisito<small>cliente avalia o prato</small></div>
+                    <div class="arrow">➜</div>
+                    <div class="step">🎭 Caso de uso<small>avaliar produto</small></div>
+                    <div class="arrow">➜</div>
+                    <div class="step">🧩 Classe<small>Avaliação</small></div>
+                    <div class="arrow">➜</div>
+                    <div class="step">🗄️ Tabela<small>AVALIACAO</small></div>
+                </div>
+                <aside class="notes">
+                    Para mostrar que tudo se conecta, seguimos um fio. O problema é não ter nota pública por prato;
+                    isso vira o requisito de o cliente avaliar o prato, que vira o caso de uso avaliar produto, que
+                    usa a classe Avaliação, que vira a tabela de avaliações no banco.
+                </aside>
+            </section>
+
+            <!-- 13. CONSIDERAÇÕES FINAIS -->
+            <section>
+                <h2>Considerações finais</h2>
+                <ul class="points">
+                    <li>✅ Do problema ao banco de dados, com <b>tudo conectado</b></li>
+                    <li>🍕 Para o cliente: um jeito simples de <b>descobrir e comparar</b> onde comer</li>
+                    <li>🏪 Para os estabelecimentos locais: <b>mais visibilidade</b> para os seus produtos</li>
+                </ul>
+                <aside class="notes">
+                    O projeto foi a chance de ir da identificação de um problema real até o planejamento da solução,
+                    com tudo amarrado. Para os moradores de Erechim, o GaiVê é um jeito simples de descobrir e
+                    comparar onde comer; para os estabelecimentos locais, é visibilidade para os seus produtos.
+                </aside>
+            </section>
+
+            <!-- 14. PERGUNTAS -->
+            <section>
+                <h2>Perguntas?</h2>
+                <p class="logo"><span class="gai">Gai</span><span class="ve">Vê</span></p>
+                <p class="big">🍔🍕🥪</p>
+                <aside class="notes">Obrigado!</aside>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/plugin/notes/notes.min.js"></script>
+    <script>
+        Reveal.initialize({ hash: true, plugins: [RevealNotes] });
+    </script>
+</body>
+
+</html>
